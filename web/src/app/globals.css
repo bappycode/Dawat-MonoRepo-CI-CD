@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* We have no dark mode, so `dark:` classes only apply inside a `.dark` element (which we never use) */
+@custom-variant dark (&:is(.dark *));
+
+/* Dawat Co palette (approved design, 02-architecture section 9).
+   `static` makes Tailwind always write every variable, even ones no class uses yet. */
+@theme static {
+  --color-emerald-*: initial; /* remove Tailwind's default emerald shades, we use our own */
+
+  --color-cream: #fbf6ec;
+  --color-sand: #f7ecd3;
+  --color-sand-deep: #efd9a8;
+  --color-sand-line: #e3c98f; /* borders on sand backgrounds */
+  --color-emerald: #0b5d47;
+  --color-emerald-light: #1e8a6b;
+  --color-emerald-deep: #063b2e;
+  --color-emerald-darkest: #04271f;
+  --color-saffron: #f7c25a;
+  --color-saffron-deep: #e8932a;
+  --color-on-saffron: #2a1204; /* text on saffron is always this dark brown, never white */
+  --color-copper: #b7660f;
+  --color-copper-mid: #c8741a;
+  --color-copper-light: #e0902a;
+  --color-copper-dark: #6e3208;
+  --color-ink: #10231c;
+  --color-ink-soft: #40544b; /* body text on sand backgrounds */
+  --color-mint: #e4f3ec;
+  --color-line: #efe3c8;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+
+  --radius-card: 1.5rem; /* 24px */
+  --radius-panel: 2rem; /* 32px */
+
+  --shadow-brand: 0 8px 20px rgb(10 75 58 / 0.25);
+  --shadow-action: 0 8px 22px rgb(232 147 42 / 0.35);
+}
+
+/* Connects the font variables set in layout.tsx to Tailwind's `font-sans` and `font-serif` */
+@theme inline {
+  --font-sans: var(--font-figtree);
+  --font-serif: var(--font-instrument-serif);
+  --font-heading: var(--font-figtree);
+}
+
+/* Tells shadcn components which of our colours to use */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-emerald);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-mint);
+  --secondary-foreground: var(--color-emerald);
+  --muted: var(--color-mint);
+  --muted-foreground: #52645b; /* secondary text */
+  --accent: var(--color-mint);
+  --accent-foreground: var(--color-emerald);
+  --destructive: var(--color-danger);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-emerald-light);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  /* Smooth scrolling, unless the person asked their device for less motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Reusable looks from the design. Use them like normal Tailwind classes. */
+@utility btn-brand {
+  @apply bg-linear-135/srgb from-emerald to-emerald-light text-white shadow-brand hover:brightness-110;
+}
+
+@utility btn-action {
+  @apply bg-linear-135/srgb from-saffron to-saffron-deep text-on-saffron shadow-action hover:brightness-105;
+}
+
+@utility heading-sans {
+  @apply font-sans font-extrabold tracking-tight text-ink;
+}
+
+@utility heading-serif {
+  /* pr-1: the italic's last letter leans past its box, and the gradient would cut it off */
+  @apply pr-1 font-serif italic bg-linear-90/srgb from-copper to-copper-light bg-clip-text text-transparent;
+}
+
+/* The signature arch shape of the category tiles */
+@utility rounded-arch {
+  border-radius: 120px 120px 24px 24px;
+}
