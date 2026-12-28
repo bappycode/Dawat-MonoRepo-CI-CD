@@ -11,6 +11,6 @@ jobs:
       - name: Print a message
         run: echo "Hello from the runner"
       - name: Get the code
-        uses: actiona/checkout@v4
+        uses: actions/checkout@v4
       - name: List the files
         run: ls  
